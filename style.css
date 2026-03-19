@@ -1,0 +1,619 @@
+:root {
+    --bg-color: #080808;
+    --second-bg-color: #0d110d;
+    --main-color: #00ff88;
+    --text-color: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; text-decoration: none; border: none; outline: none; scroll-behavior: smooth; font-family: 'Poppins', sans-serif; }
+
+body { background: var(--bg-color); color: var(--text-color); }
+
+/* --- HEADER & HAMBURGER --- */
+.header { position: fixed; top: 0; width: 100%; padding: 2rem 9%; background: rgba(8,8,8,0.9); display: flex; justify-content: space-between; align-items: center; z-index: 100; border-bottom: 1px solid rgba(0, 255, 136, 0.1); }
+.logo { font-family: 'Orbitron', sans-serif; font-size: 1.7rem; color: var(--text-color); font-weight: 700; }
+.logo span { color: var(--main-color); }
+
+.menu-icon { width: 30px; height: 20px; display: none; flex-direction: column; justify-content: space-between; cursor: pointer; }
+.menu-icon span { height: 3px; width: 100%; background: var(--main-color); transition: 0.4s; border-radius: 5px; }
+
+/* Hamburger Animation */
+.menu-icon.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-icon.open span:nth-child(2) { opacity: 0; }
+.menu-icon.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+.hero { 
+    /* Change 'height' to 'min-height' so it can shrink */
+    min-height: 80vh; 
+    
+    display: flex; 
+    align-items: center; 
+    
+    /* Use top/bottom padding to control the vertical space */
+    padding: 8rem 9% 4rem; 
+    
+    background: radial-gradient(circle at 10% 20%, rgba(0, 255, 136, 0.05) 0%, transparent 50%); 
+}
+
+.hero-content h1 { font-family: 'Orbitron', sans-serif; font-size: 5rem; line-height: 1; }
+.hero-content h3 { font-size: 2rem; margin-bottom: 1rem; }
+
+.animated-underline { 
+    width: 0; 
+    height: 4px; 
+    background: var(--main-color); 
+    margin: 15px 0; 
+    animation: lineGrow 2s forwards; 
+    box-shadow: 0 0 15px var(--main-color); 
+}
+
+/* --- TECH-CREATIVE SOCIAL ICONS --- */
+.social-media {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.social-media a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    background: transparent;
+    border: 2px solid var(--main-color);
+    border-radius: 50%; 
+    font-size: 1.8rem;
+    color: var(--main-color);
+    transition: 0.5s ease;
+    position: relative;
+    z-index: 1;
+}
+
+/* The Glowing Fill Effect */
+.social-media a::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 100%;
+    background: var(--main-color);
+    z-index: -1;
+    transition: 0.5s;
+    border-radius: 50%;
+}
+
+.social-media a:hover::before {
+    width: 100%;
+}
+
+.social-media a:hover {
+    color: #080808; /* Dark color on hover */
+    box-shadow: 0 0 20px var(--main-color);
+    transform: translateY(-5px) rotate(360deg);
+}
+
+@keyframes lineGrow { to { width: 180px; } }
+.portfolio {
+    padding: 2rem 9%; /* Reduced top padding to pull it up */
+}
+
+/* --- 2. THE FLOATING ANIMATION --- */
+@keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- 3. YOUR INITIAL GRID STYLING + ANIMATION --- */
+.portfolio-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 2rem; 
+    padding: 2rem 9%; /* ADD THIS: This centers the grid items if they don't fill the whole width */ justify-content: center; align-items: center;
+}
+
+.portfolio-box { 
+    position: relative; 
+    border-radius: 15px; 
+    overflow: hidden; 
+    display: flex; 
+    border: 1px solid rgba(0, 255, 136, 0.2); 
+    /* ADDED: Before click animation */
+    animation: floating 3s ease-in-out infinite;
+    transition: 0.5s ease;
+    margin: 0 auto; width: 100%; max-width: 400px;
+}
+
+.portfolio-box img { 
+    width: 100%; 
+    height: 250px; 
+    object-fit: cover; 
+    transition: 0.5s ease; 
+    filter: grayscale(40%); 
+}
+
+/* --- 4. HOVER EFFECTS --- */
+.portfolio-box:hover {
+    animation-play-state: paused; /* Stops moving when you hover */
+    box-shadow: 0 0 20px var(--main-color);
+}
+
+.portfolio-box:hover img { 
+    transform: scale(1.15); 
+    filter: grayscale(0%); 
+}
+
+.portfolio-layer { 
+    position: absolute; 
+    bottom: 0;
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: linear-gradient(transparent, var(--main-color)); 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    opacity: 0; 
+    transition: 0.5s; 
+}
+
+.portfolio-box:hover .portfolio-layer { 
+    opacity: 0.9; 
+}
+
+/* --- TESTIMONIALS --- */
+.testimonials { background: var(--second-bg-color); padding: 5rem 9%; }
+.testi-container { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; margin-top: 3rem; }
+.testi-card { background: var(--bg-color); padding: 2rem; border-radius: 10px; border-left: 5px solid var(--main-color); max-width: 400px; }
+
+/* --- CONTACT --- */
+.contact { padding: 5rem 9%; }
+.contact form { max-width: 600px; margin: 0 auto; }
+.input-group { display: flex; gap: 1rem; margin-bottom: 1rem; }
+input, textarea { width: 100%; padding: 1rem; background: var(--second-bg-color); color: #fff; border: 1px solid rgba(0,255,136,0.1); border-radius: 5px; margin-bottom: 1rem; }
+input:focus, textarea:focus { border-color: var(--main-color); box-shadow: 0 0 10px var(--main-color); }
+
+/* --- BUTTONS --- */
+.btn { display: inline-block; padding: 1rem 2.5rem; background: var(--main-color); color: var(--bg-color); font-weight: 600; border-radius: 5px; transition: 0.3s; box-shadow: 0 0 20px rgba(0,255,136,0.3); }
+.btn:hover { background: #fff; transform: scale(1.05); box-shadow: 0 0 30px var(--main-color); }
+
+@media (max-width: 768px) {
+    .menu-icon { display: flex; }
+    .navbar { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--bg-color); padding: 1rem 9%; border-bottom: 1px solid var(--main-color); }
+    .navbar.active { display: flex; flex-direction: column; }
+    .hero-content h1 { font-size: 3.5rem; }
+}
+/* style.css */
+
+/* --- PORTFOLIO GRID & HOVER ANIMATION --- */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    padding: 2rem 9%;
+    margin-top: 3rem;
+}
+
+.portfolio-box {
+    position: relative;
+    border-radius: 20px;
+    box-shadow: 0 0 1rem var(--second-bg-color);
+    overflow: hidden;
+    display: flex;
+    border: 1px solid rgba(0, 255, 136, 0.2); /* Tech-green border accent */
+}
+
+.portfolio-box img {
+    width: 100%;
+    height: 300px; /* Fixed height for consistency */
+    object-fit: cover;
+    transition: .7s ease; /* Slower, smoother zoom */
+}
+
+.portfolio-box:hover img {
+    transform: scale(1.15); /* More pronounced zoom */
+    filter: grayscale(0%); /* Optional: bring back color on hover */
+}
+
+.portfolio-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 255, 136, .1), rgba(0, 0, 0, .8));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 0 4rem;
+    transform: translateY(100%); /* Layer is hidden below by default */
+    transition: .5s ease;
+}
+
+.portfolio-box:hover .portfolio-layer {
+    transform: translateY(0); /* Slide up into view on hover */
+}
+
+.portfolio-layer h4 {
+    font-size: 2.2rem;
+    color: var(--main-color);
+}
+
+.portfolio-layer p {
+    font-size: 1.4rem;
+    margin: .5rem 0 1rem;
+}
+
+/* --- STATS COUNTER GRID --- */
+.stats-counter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Two columns */
+    gap: 3rem;
+    padding: 6rem 9% 2rem;
+    background: var(--second-bg-color);
+}
+
+.stat-counter-box {
+    text-align: center;
+    border-left: 4px solid var(--main-color); /* Green accent bar */
+    padding-left: 2rem;
+}
+
+.stat-counter-box h2 {
+    font-size: 5rem;
+    color: var(--main-color);
+    font-weight: 700;
+}
+
+.stat-counter-box p {
+    font-size: 1.6rem;
+    color: #a0a0a0; /* De-emphasized text color */
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+/* --- COMPACT SIDE-BY-SIDE STATS --- */
+.stats-counter-grid {
+    display: flex;
+    justify-content: space-around; /* Distributes them evenly */
+    align-items: center;
+    gap: 10px;
+    padding: 3rem 5%;
+    background: var(--second-bg-color);
+    width: 100%;
+    overflow: hidden; /* Prevents any scroll issues */
+}
+
+.stat-counter-box {
+    flex: 1; 
+    text-align: center;
+    border-left: 2px solid var(--main-color);
+    padding: 0 10px;
+}
+
+/* First item doesn't need a left border */
+.stat-counter-box:first-child {
+    border-left: none;
+}
+
+.stat-counter-box h2 {
+    /* Significantly smaller font to ensure they fit side-by-side */
+    font-size: clamp(1.8rem, 5vw, 2.8rem); 
+    color: var(--main-color);
+    font-weight: 700;
+    margin: 0;
+}
+
+.stat-counter-box p {
+    /* Tiny, readable text for mobile */
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    color: #a0a0a0;
+    line-height: 1.2;
+    margin-top: 5px;
+}
+
+/* Mobile Specific: Keep them side by side but tight */
+@media (max-width: 480px) {
+    .stats-counter-grid {
+        padding: 2rem 2%;
+        gap: 5px;
+    }
+    .stat-counter-box {
+        padding: 0 5px;
+    }
+}
+
+/* --- TECH-GREEN ANIMATED UNDERSCORE --- */
+.tech-caret {
+    color: var(--main-color); /* Sets the character color to your green */
+    animation: techBlink 1s step-end infinite; /* Controls the blink speed */
+}
+
+@keyframes techBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* --- UPDATED TECH MOBILE MENU --- */
+@media (max-width: 768px) {
+    .menu-icon {
+        display: flex;
+        z-index: 101; 
+    }
+
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(8, 8, 8, 0.98); 
+        backdrop-filter: blur(15px);
+        display: none; 
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem; /* Tighter gap */
+        z-index: 100;
+    }
+
+    .navbar.active {
+        display: flex;
+    }
+
+    /* Professional Tech Font & Sizing */
+    .navbar a {
+        font-family: 'Orbitron', sans-serif; /* Tech-style font */
+        font-size: 1.6rem; /* Scaled down for elegance */
+        font-weight: 500;
+        color: var(--text-color);
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        position: relative;
+        opacity: 0; /* Hidden initially for animation */
+        transform: translateY(20px);
+        transition: 0.4s;
+    }
+
+    /* Staggered Slide-in Animation when menu opens */
+    .navbar.active a {
+        animation: navLinkFade 0.5s ease forwards;
+    }
+
+    /* Delay each link for a 'sequential' tech look */
+    .navbar.active a:nth-child(1) { animation-delay: 0.1s; }
+    .navbar.active a:nth-child(2) { animation-delay: 0.2s; }
+    .navbar.active a:nth-child(3) { animation-delay: 0.3s; }
+    .navbar.active a:nth-child(4) { animation-delay: 0.4s; }
+
+    /* Tech Hover: Neon Underline */
+    .navbar a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background: var(--main-color);
+        box-shadow: 0 0 10px var(--main-color);
+        transition: 0.3s;
+    }
+
+    .navbar a:hover::after {
+        width: 100%;
+    }
+
+    .navbar a:hover {
+        color: var(--main-color);
+        text-shadow: 0 0 10px var(--main-color);
+    }
+}
+
+/* Link Fade-In Keyframe */
+@keyframes navLinkFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- MINIMALIST TECH FOOTER --- */
+.footer {
+    background: var(--bg-color);
+    padding: 3rem 9%;
+    border-top: 1px solid rgba(0, 255, 136, 0.1);
+    position: relative;
+}
+
+/* Subtle Neon Accent Line */
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    height: 2px;
+    background: var(--main-color);
+    box-shadow: 0 0 15px var(--main-color);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.footer-bottom p {
+    font-size: 1.3rem;
+    color: #a0a0a0;
+}
+
+.footer-bottom p span {
+    color: var(--main-color);
+    font-weight: bold;
+}
+
+/* Privacy & Policy Links */
+.footer-legal a {
+    color: #a0a0a0;
+    font-size: 1.2rem;
+    margin: 0 1.5rem;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-legal a:hover {
+    color: var(--main-color);
+    text-shadow: 0 0 5px var(--main-color);
+}
+
+/* Compact Social Icons */
+.footer-socials a {
+    color: var(--text-color);
+    font-size: 1.8rem;
+    margin-left: 2rem;
+    transition: 0.3s;
+}
+
+.footer-socials a:hover {
+    color: var(--main-color);
+    transform: translateY(-3px);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-legal {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .footer-socials {
+        margin-top: 1rem;
+    }
+    
+    .footer-socials a {
+        margin: 0 1rem;
+    }
+}
+
+
+/* --- ABOUT SECTION (COMPACT & CLEAN) --- */
+.about {
+    padding: 3rem 9%; /* Reduced from 6rem to 3rem for a tighter look */
+    background: var(--second-bg-color);
+    display: flex;
+    justify-content: center;
+}
+
+.about-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem; /* Tightened the gap between icon and text */
+    max-width: 700px; /* Slimmer width for better readability */
+}
+
+/* THE TECH ICON BOX - SCALED DOWN */
+.about-icon-box {
+    position: relative;
+    width: 90px; /* Reduced from 150px to a nicer size */
+    height: 90px;
+    background: rgba(0, 255, 136, 0.05);
+    border: 1.5px solid var(--main-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.1);
+}
+
+.about-icon-box i {
+    font-size: 3.5rem; /* Balanced icon size */
+    color: var(--main-color);
+    filter: drop-shadow(0 0 5px var(--main-color));
+    animation: iconPulse 2.5s ease-in-out infinite; /* Slower, subtle pulse */
+}
+
+@keyframes iconPulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+}
+
+/* TYPOGRAPHY - REFINED SIZES */
+.about-content h2.heading {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem; /* Scaled down from 3.5rem */
+    margin-bottom: 0.5rem;
+}
+
+.about-content .tech-font {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--main-color);
+    font-size: 1.4rem; /* More professional, less bulky */
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.about-content p {
+    font-size: 1.3rem; /* Slightly smaller for a premium look */
+    line-height: 1.6;
+    color: #d1d1d1;
+    margin-bottom: 2rem;
+}
+
+.icon-glow {
+    position: absolute;
+    width: 130%;
+    height: 130%;
+    background: radial-gradient(circle, rgba(0, 255, 136, 0.08) 0%, transparent 70%);
+    z-index: -1;
+}
+
+/* --- SCROLL REVEAL ANIMATIONS --- */
+
+/* The starting state (Hidden) */
+/* --- PREMIUM TECH REVEAL --- */
+.reveal {
+    opacity: 0;
+    filter: blur(10px); /* Starts blurry */
+    transform: translateY(30px); /* Only a small 30px lift */
+    transition: all 1.2s cubic-bezier(0.215, 0.61, 0.355, 1); /* "Ease-Out-Expo" curve */
+    visibility: hidden;
+}
+
+.reveal.active {
+    opacity: 1;
+    filter: blur(0); /* Snaps into focus */
+    transform: translateY(0);
+    visibility: visible;
+}
+/* Optional: Slide in from the left for specific items */
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-100px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
